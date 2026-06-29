@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cutting Edge Supply Co. | Grooming Goods Without the Retail Markup</title>
+  <meta name="theme-color" content="#070705" />
+  <meta name="description" content="Premium barber-grade conditioners, scents, beard care, and styling products at lower-than-retail prices." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <aside class="savings-rail" aria-label="Current cart savings">
+    <span>Cart Savings</span>
+    <strong id="railSavings">$0</strong>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="utility">
+      <a href="#shipping" data-scroll>🚚 Free shipping $75+</a>
+      <a href="#pricing" data-scroll>🏷️ Up to 50% less vs retail</a>
+      <a href="#returns" data-scroll>↩ Easy 30-day returns</a>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" data-scroll aria-label="Cutting Edge Supply Co home">
+        <span class="brand-mark">⚗</span>
+        <span><b>CUTTING EDGE</b><small>SUPPLY CO.</small></span>
+      </a>
+      <button class="hamburger" id="menuToggle" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#shop" data-scroll>Shop</a>
+        <a href="#conditioners" data-scroll>Conditioners</a>
+        <a href="#scents" data-scroll>Scents</a>
+        <a href="#beard" data-scroll>Beard</a>
+        <a href="#bundles" data-scroll>Bundles</a>
+        <a href="#lab" data-scroll>Why it works</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSearch" aria-label="Search products">⌕</button>
+        <button class="icon-btn account-chip" id="openAccount" aria-label="Open account"><span id="accountIcon">♙</span><small id="accountName">Account</small></button>
+        <button class="cart-btn" id="openCart" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Consumer psychology, barber taste, no bloated markup.</p>
+        <h1>Grooming goods that make people stop scrolling.</h1>
+        <p class="hero-text">Conditioners, beard oils, styling creams, and signature scents built around the buying triggers that actually matter: instant clarity, sensory pull, proof, and price relief.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#shop" data-scroll>Shop best sellers</a>
+          <button class="btn ghost" id="heroQuiz">Find my routine</button>
+        </div>
+        <div class="social-proof">
+          <span class="stars">★★★★★</span>
+          <b>4.8/5</b>
+          <span>from 12,000+ grooming buyers</span>
+        </div>
+      </div>
+      <div class="hero-stage" aria-label="Featured product display">
+        <div class="discount-badge">UP TO<br><strong>50%</strong><br>LESS</div>
+        <article class="floating-product tall" data-tilt>
+          <span class="cap"></span><span class="label">DAILY HYDRATION<br><small>CONDITIONER</small></span>
+        </article>
+        <article class="floating-product dropper" data-tilt>
+          <span class="cap"></span><span class="pipette"></span><span class="label">BEARD OIL<br><small>SANDALWOOD</small></span>
+        </article>
+        <article class="floating-product scent" data-tilt>
+          <span class="cap"></span><span class="label">SIGNATURE<br><small>NO. 07</small></span>
+        </article>
+        <article class="floating-product clay" data-tilt>
+          <span class="label">MATTE CLAY<br><small>STRONG HOLD</small></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="trigger-strip reveal" id="pricing">
+      <div><span>👃</span><b>Scent memory</b><small>Products that feel personal before checkout.</small></div>
+      <div><span>✨</span><b>Instant outcome</b><small>Clear before/after promise, no murky fluff.</small></div>
+      <div><span>💸</span><b>Price relief</b><small>Same premium feeling, less wallet shrieking.</small></div>
+      <div><span>🧴</span><b>Routine lock-in</b><small>Bundles that make buying feel easy.</small></div>
+    </section>
+
+    <section class="section reveal" id="shop">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Shop by need</p>
+          <h2>Let the customer recognize their problem in one tap.</h2>
+        </div>
+        <div class="sort-wrap">
+          <label for="sortProducts">Sort</label>
+          <select id="sortProducts">
+            <option value="featured">Featured</option>
+            <option value="priceLow">Price: low to high</option>
+            <option value="priceHigh">Price: high to low</option>
+            <option value="rating">Highest rated</option>
+            <option value="savings">Biggest savings</option>
+          </select>
+        </div>
+      </div>
+      <div class="need-tabs" id="needTabs" role="tablist" aria-label="Product needs">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="dry">Dry Hair</button>
+        <button data-filter="frizz">Frizz</button>
+        <button data-filter="sensitive">Sensitive Scalp</button>
+        <button data-filter="scent">Signature Scent</button>
+        <button data-filter="beard">Beard</button>
+        <button data-filter="style">Styling</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="routine reveal" id="conditioners">
+      <div class="routine-copy">
+        <p class="eyebrow">Routine builder</p>
+        <h2>A checkout path that feels like advice, not a catalog.</h2>
+        <p>Five visual steps reduce choice overload while increasing average order size: cleanse, condition, treat, style, scent.</p>
+        <button class="btn primary" id="startRoutine">Build my routine</button>
+      </div>
+      <div class="routine-steps" id="routineSteps"></div>
+    </section>
+
+    <section class="sensory reveal" id="scents">
+      <div class="section-head centered">
+        <p class="eyebrow">Scent theater</p>
+        <h2>Make the invisible product feel touchable.</h2>
+      </div>
+      <div class="scent-board">
+        <button class="scent-card active" data-scent="noir"><b>No. 07 Noir</b><span>Amber · leather · black tea</span></button>
+        <button class="scent-card" data-scent="rain"><b>Desert Rain</b><span>Sage · mineral · cedar</span></button>
+        <button class="scent-card" data-scent="barber"><b>Old Chair</b><span>Talc · citrus peel · oakmoss</span></button>
+      </div>
+      <div class="scent-detail" id="scentDetail"></div>
+    </section>
+
+    <section class="bundles reveal" id="bundles">
+      <div class="bundle-copy">
+        <p class="eyebrow">Bundle & save</p>
+        <h2>The “don’t make me think” shelf.</h2>
+        <p>Each kit frames a decision around identity and outcome, not ingredient homework.</p>
+      </div>
+      <div class="bundle-grid">
+        <article class="bundle-card hot">
+          <span>Most popular</span>
+          <h3>Daily Essentials</h3>
+          <p>Shampoo, conditioner, matte cream, signature scent.</p>
+          <div><strong>$64.99</strong><del>$92.00</del></div>
+          <button class="btn primary add-bundle" data-bundle="daily">Add bundle</button>
+        </article>
+        <article class="bundle-card" id="beard">
+          <span>Barber pick</span>
+          <h3>Beard Control Kit</h3>
+          <p>Beard oil, balm, wash, and comb for better shape.</p>
+          <div><strong>$69.99</strong><del>$100.00</del></div>
+          <button class="btn primary add-bundle" data-bundle="beard">Add bundle</button>
+        </article>
+        <article class="bundle-card">
+          <span>Gift-ready</span>
+          <h3>Signature Scent Set</h3>
+          <p>Three scent profiles with a sample card experience.</p>
+          <div><strong>$74.99</strong><del>$119.00</del></div>
+          <button class="btn primary add-bundle" data-bundle="scent">Add bundle</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab reveal" id="lab">
+      <div class="lab-panel">
+        <p class="eyebrow">The persuasion lab</p>
+        <h2>Scientifically appealing, without looking like homework.</h2>
+        <p>This site uses behavioral design patterns that help customers decide faster: visual salience, social proof, sensory language, loss aversion, default bundles, and frictionless product filtering.</p>
+        <div class="lab-meter"><span style="--w: 91%">Clarity</span></div>
+        <div class="lab-meter"><span style="--w: 84%">Desire</span></div>
+        <div class="lab-meter"><span style="--w: 78%">Trust</span></div>
+      </div>
+      <div class="comparison" aria-label="Savings comparison">
+        <h3>Retail markup gets dissolved.</h3>
+        <div class="bar retail"><span>Typical retail</span><b>$100</b></div>
+        <div class="bar direct"><span>Cutting Edge</span><b>$64</b></div>
+        <p>Lower perceived risk, clearer value, stronger “why now.”</p>
+      </div>
+    </section>
+
+    <section class="reviews reveal">
+      <div class="section-head">
+        <div><p class="eyebrow">Human proof</p><h2>Make shoppers feel like they already belong.</h2></div>
+        <a href="#shop" data-scroll>Shop reviewed favorites →</a>
+      </div>
+      <div class="review-grid">
+        <blockquote>“Best conditioner I’ve used. My hair feels healthier and looks thicker.”<cite>James T. · Verified Buyer</cite></blockquote>
+        <blockquote>“The scents are expensive without smelling loud. That’s weirdly hard to find.”<cite>Mike R. · Verified Buyer</cite></blockquote>
+        <blockquote>“I’m a barber and I’d put this on my shelf. Clients ask what it is.”<cite>Andrew K. · Verified Barber</cite></blockquote>
+      </div>
+    </section>
+  </main>
+
+    <section class="support-strip reveal" id="returns">
+      <article><b>30-day returns</b><span>Start a return from your account dashboard. Demo flow included.</span></article>
+      <article><b>Shipping tracker</b><span>Free shipping at $75+ with order status saved locally.</span></article>
+      <article><b>Secure checkout pattern</b><span>Checkout form is staged for Netlify Forms or a Stripe Payment Link.</span></article>
+    </section>
+
+  <footer class="footer" id="shipping">
+    <div class="brand"><span class="brand-mark">⚗</span><span><b>CUTTING EDGE</b><small>SUPPLY CO.</small></span></div>
+    <nav>
+      <a href="#shop" data-scroll>All products</a><a href="#bundles" data-scroll>Bundles</a><a href="#lab" data-scroll>Ingredients</a><a href="#returns" data-scroll>Returns</a><a href="mailto:support@example.com">Contact</a>
+    </nav>
+    <form id="newsletter"><label for="email">Stay sharp</label><input id="email" type="email" placeholder="Email address" required><button>Subscribe</button></form>
+  </footer>
+
+  <div class="modal" id="searchModal" aria-hidden="true" role="dialog" aria-label="Search">
+    <div class="modal-card search-card"><button class="close" data-close="searchModal">×</button><h2>Find your product</h2><input id="searchInput" type="search" placeholder="Try conditioner, sandalwood, frizz..."><div id="searchResults"></div></div>
+  </div>
+  <div class="modal" id="quizModal" aria-hidden="true" role="dialog" aria-label="Routine quiz">
+    <div class="modal-card"><button class="close" data-close="quizModal">×</button><div id="quizContent"></div></div>
+  </div>
+  <div class="modal" id="accountModal" aria-hidden="true" role="dialog" aria-label="Account">
+    <div class="modal-card account-card">
+      <button class="close" data-close="accountModal">×</button>
+      <div id="accountView"></div>
+    </div>
+  </div>
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-label="Product details">
+    <div class="modal-card product-detail"><button class="close" data-close="productModal">×</button><div id="productDetail"></div></div>
+  </div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head"><h2>Your cart</h2><button class="close" id="closeCart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-summary"><div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div><div><span>You saved</span><strong id="cartSavings">$0.00</strong></div><button class="btn primary full" id="checkoutBtn">Checkout</button><button class="btn ghost full" id="clearCartBtn">Clear cart</button></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-label="Checkout">
+    <div class="modal-card checkout-card">
+      <button class="close" data-close="checkoutModal">×</button>
+      <form id="checkoutForm" name="cutting-edge-orders" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="cutting-edge-orders">
+        <input type="hidden" name="order_payload" id="orderPayload">
+        <div class="checkout-grid">
+          <section>
+            <p class="eyebrow">Simple checkout</p>
+            <h2>Almost yours.</h2>
+            <p class="muted">This captures a demo order locally and is ready for Netlify Forms. Add your Stripe Payment Link in <code>script.js</code> to turn the final button into a live payment handoff.</p>
+            <label>Full name<input required name="name" id="checkoutName" autocomplete="name" placeholder="Your name"></label>
+            <label>Email<input required type="email" name="email" id="checkoutEmail" autocomplete="email" placeholder="you@example.com"></label>
+            <label>Shipping address<input required name="address" id="checkoutAddress" autocomplete="street-address" placeholder="123 Barber Lane"></label>
+            <div class="two-col"><label>City<input required name="city" id="checkoutCity"></label><label>ZIP<input required name="zip" id="checkoutZip" inputmode="numeric"></label></div>
+            <label>Payment method<select name="payment_method" id="paymentMethod"><option value="demo">Demo order, no card charged</option><option value="stripe-link">Stripe Payment Link handoff</option></select></label>
+            <button class="btn primary full" type="submit">Place order</button>
+          </section>
+          <aside class="checkout-summary" id="checkoutSummary"></aside>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="modal" id="successModal" aria-hidden="true" role="dialog" aria-label="Order confirmation">
+    <div class="modal-card success-card"><button class="close" data-close="successModal">×</button><div id="successContent"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
